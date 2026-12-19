@@ -566,10 +566,56 @@ body[data-theme=galaxy] .credits :is(a,summary){color:#acfbff}
 
 
 
+#scrim{position:fixed;inset:0;z-index:30;background:#050a2580;opacity:0;pointer-events:none;transition:opacity .22s ease}
+body.open #scrim{opacity:1;pointer-events:auto}
+body.open{overflow:hidden}
+body.immersive aside,body.immersive:not(.open) aside,body.immersive.open aside{display:flex;width:min(84vw,330px);z-index:40;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.25,1),visibility 0s .28s}
+body.immersive.open aside{visibility:visible;transform:none;transition-delay:0s}
+@media(max-width:900px){
+ body aside,body.open aside{display:flex;width:min(84vw,330px);z-index:40;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.25,1),visibility 0s .28s;box-shadow:none;border-radius:0 22px 22px 0;padding:28px 18px 16px;overscroll-behavior:contain}
+ body.open aside{visibility:visible;transform:none;transition-delay:0s}
+ body aside nav button{padding:13px 16px;margin:3px 0;font-size:15px;font-weight:500;gap:18px;border-radius:13px}
+ body aside .tagline{margin:8px 10px 20px}
+ body aside .active{box-shadow:none;background:#ffffff24}
+ body:not(.immersive) header{position:sticky;top:0;z-index:12;background:#f2f4fc;gap:3px;padding:9px 0}
+ body[data-theme=green] header{background:#eff8f3}
+ body[data-theme=red] header{background:#fff5f2}
+ body[data-theme=violet] header{background:#f6f3fd}
+ body[data-theme=whimsy] header{background:#fff6e7}
+ body[data-theme=galaxy] header{background:#111534}
+ #search{height:39px;padding:3px 5px 3px 10px;border-radius:14px}
+ #search input{font-size:14px}
+ #search button{font-size:12px;padding:6px}
+ #menu,#refresh,header #save{width:36px;height:40px;padding:0;display:grid;place-items:center;flex:none}
+ #menu{margin-left:-5px}
+ header #save{background:transparent;color:var(--primary)}
+ #view>article,#debate{scroll-margin-top:70px}
+ #view:not(:has(#reels)){animation:pageEnter .19s ease-out}
+}
+@keyframes pageEnter{from{opacity:.75;transform:translateY(4px)}}
+header #save:before{display:none}
+header #save[aria-pressed=true] svg{fill:#ffd05b;stroke:#97530c}
+header button svg,.wish svg{display:block;margin:auto}
+.reel .wish svg{width:25px;height:25px}
+.reel .wish[aria-pressed=true] svg{fill:currentColor}
+button,a,summary,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{opacity:.8}
+#savedToggle,#recheck,#nextNations,.nationRow button:nth-child(2){background:var(--deep);color:white;font-size:13px}
+#savedList{margin:0 0 14px}
+.regionFilters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.regionFilters input{min-width:110px;flex:1;border-radius:10px;padding:10px;background:#8292d31a;color:inherit}
+.regionFilters select{max-width:50%}
+.nationRow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #8795b62b}
+.nationRow button:first-child{flex:1;text-align:left;padding:10px 0;overflow-wrap:anywhere}
+.nationRow span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+#nextNations{margin:10px auto}
+#directory .row{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){body aside,#scrim,#view{animation:none!important;transition:none!important}}
+html,body{overscroll-behavior-x:none} @media(max-width:900px){main,aside,#scrim{touch-action:pan-y pinch-zoom} header #save{border:0;box-shadow:none}}
 </style></head>
 <body><aside><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="#efc680"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="13" stroke-dasharray="1 3"/><path d="M20 0L24 16 40 20 24 24 20 40 16 24 0 20 16 16Z" fill="#efc680"/><path fill="#102c34" d="M20 6V20L17 17ZM34 20H20L23 17ZM20 34V20L23 23ZM6 20H20L17 23Z"/></svg>Ysprez</div>
-<small class="tagline">Your NationStates Vice President</small><nav></nav><div id="pins"></div>
-<footer><button id="aboutButton" aria-haspopup="dialog" aria-label="About Ysprez and Credits" title="About Ysprez"><span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="#ff9bb4"><path d="M12 21C10 19 1.5 13.5 1.5 7.9A5.6 5.6 0 0 1 12 5.2a5.6 5.6 0 0 1 10.5 2.7C22.5 13.5 14 19 12 21Z"/></svg></span><span>Ysprez 3.18<br>Unofficial Companion</span></button></footer></aside>
+<small class="tagline">Your NationStates Vice President</small><nav></nav>
+<footer><button id="aboutButton" aria-haspopup="dialog" aria-label="About Ysprez and Credits" title="About Ysprez"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ff98b7"><path d="M12 21 3.4 12.6C-2 7 5.5 -0.5 11 5L12 6l1-1c5.5-5.5 13 2 7.6 7.6Z"/></svg></span><span>Ysprez 3.19<br>Unofficial Companion</span></button></footer></aside><div id="scrim"></div>
 <dialog id="about" aria-labelledby="aboutTitle">
 <button class="close" aria-label="Close credits"></button>
 <div class="aboutHead"><h2 id="aboutTitle">Ysprez</h2><p>Your NationStates Vice President</p>
@@ -1501,7 +1547,7 @@ function scheduleScan(){
 async function scanNext(){
  const w=watchForOwner()
  if(!w?.queue.length||scanBusy||document.hidden||!navigator.onLine)return
- if(last>Date.now()||$('dialog[open]')){scheduleScan();return}
+ if(page===8||last>Date.now()||$('dialog[open]')){scheduleScan();return}
  scanBusy=true
  const c=w.queue[0]
  try{
@@ -1539,12 +1585,12 @@ async function ensureOwnership(force=false){
 }
 function checkMenu(){
  displayBidCount()
- if(n.time||session||page===5||document.body.classList.contains('open')||getComputedStyle($('aside')).display!=='none')ensureOwnership()
+ if(n.time||session||page===5||document.body.classList.contains('open')||getComputedStyle($('aside')).visibility!=='hidden')ensureOwnership()
 }
 // Recheck confirmed offers on long scans without displacing the current request.
 setInterval(()=>{
  if(document.hidden||!navigator.onLine||$('dialog[open]'))return
- if(page!==5&&getComputedStyle($('aside')).display==='none')return
+ if(page!==5&&getComputedStyle($('aside')).visibility==='hidden')return
  const w=watchForOwner()
  if(!w?.queue.length){ensureOwnership();return}
  const pending=new Set(w.queue.map(cardKey))
@@ -1582,6 +1628,7 @@ function globalCards(doc){
 }
 async function trendsEvents(){
  const root=$('#reels'),modal=$('#modal'),note=$('#feedNote'),key='wishlist:'+n.id
+ $('#feedMenu').innerHTML=menuIcon
  $('#feedMenu').onclick=$('#menu').onclick
  const wishes=new Map(read(key,[]).map(c=>[cardKey(c),c]))
  let onlySaved=false,onlyOwned=false,entries=[],current,serial=0
@@ -1592,7 +1639,7 @@ async function trendsEvents(){
  const box=modal.getBoundingClientRect()
  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close()
  }
- const heart=c=>wishes.has(cardKey(c))?'♥':'♡'
+ const heart=()=>heartIcon
  function count(){$('#wishFeed').textContent='Wishlist'+(wishes.size?' · '+wishes.size:'')}
  let redraw
  function draw(){
@@ -1692,7 +1739,7 @@ async function trendsEvents(){
  else wishes.set(id,{id:c.id,season:c.season,name:c.name,cat:c.cat})
  write(key,[...wishes.values()]);count()
  const button=el.querySelector('.wish')
- button.textContent=heart(c);button.setAttribute('aria-pressed',String(wishes.has(id)))
+ button.setAttribute('aria-pressed',String(wishes.has(id)))
  if(onlySaved){const idx=+el.dataset.i;draw();root.scrollTop=Math.min(idx,Math.max(0,entries.length-1))*root.clientHeight}
  }else if(e.target.closest('.collectible'))cardDetails({...c},watchForOwner()?.deck?.id===n.id?watchForOwner().deck:activeDeck?.id===n.id?activeDeck:{cards:[]})
  }
@@ -1717,7 +1764,7 @@ async function trendsEvents(){
 
 async function privateRequest(account,params,password){
  const auth=password?{'X-Password':password}:{'X-Pin':account.pin}
- const response=await requestAPI('',{method:'POST',redirect:'error',credentials:'omit',headers:auth,body:new URLSearchParams({nation:account.id,...params,userAgent:'Ysprez 3.18 by Aeraven'})})
+ const response=await requestAPI('',{method:'POST',redirect:'error',credentials:'omit',headers:auth,body:new URLSearchParams({nation:account.id,...params,userAgent:'Ysprez 3.19 by Aeraven'})})
  const doc=parse(await response.text())
  if(doc.querySelector('ERROR, parsererror'))throw Error(field(doc,'ERROR')||'Invalid response. Check your deck.')
  account.pin=response.headers.get('X-Pin')||account.pin
@@ -2041,13 +2088,166 @@ function reviewIssue(issue,index){
  }
 }
 
+const glyph=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+const starIcon=glyph('M12 2.6 15 9l7 .9-5.1 4.9 1.3 7-6.2-3.4-6.2 3.4 1.3-7L2 9.9 9 9Z')
+const heartIcon=glyph('M12 21 3.4 12.6C-2 7 5.5 -.5 11 5L12 6l1-1c5.5-5.5 13 2 7.6 7.6Z')
+const menuIcon=glyph('M3 6h18M3 12h18M3 18h12')
+const nationKey=s=>s.trim().toLowerCase().replace(/\s+/g,'_')
+function updateSave(){
+ const saved=pins.some(x=>nationKey(x)===n.id)
+ $('#save').innerHTML=starIcon
+ $('#save').setAttribute('aria-pressed',String(saved))
+ $('#save').setAttribute('aria-label',saved?'Unsave nation':'Save nation')
+ $('#save').title=saved?'Unsave Nation':'Save Nation'
+}
+function toggleNation(name){
+ const id=nationKey(name)
+ pins=pins.some(x=>nationKey(x)===id)?pins.filter(x=>nationKey(x)!==id):[name,...pins]
+ write('atlasPins',pins);updateSave()
+ $('#savedList')?.dispatchEvent(new Event('saved'))
+}
+function setDrawer(open){
+ document.body.classList.toggle('open',open)
+ for(const button of document.querySelectorAll('#menu,#feedMenu'))button.setAttribute('aria-expanded',String(open))
+ if(open)checkMenu()
+}
+function handleBack(){
+ const dialog=$('dialog[open]')
+ if(dialog){if(!dialog.querySelector('.close')?.disabled)dialog.close();return true}
+ if(document.body.classList.contains('open')){setDrawer(false);return true}
+ if(page!==0){page=0;render();return true}
+ return false
+}
+function initDrawer(){
+ matchMedia('(max-width:900px)').addEventListener('change',()=>setDrawer(false))
+ paths.push('M5 21V4m0 1c5-5 9 4 15-1v11c-6 5-10-4-15 1')
+ $('#save').onclick=()=>toggleNation(n.name)
+ $('#menu').innerHTML=menuIcon
+ $('#refresh').innerHTML=glyph('M20 5v5h-5M20 10a8 8 0 1 0-1 7')
+ $('#menu').onclick=()=>setDrawer(true)
+ $('#scrim').onclick=()=>setDrawer(false)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]'))setDrawer(false)})
+ let touch
+ document.addEventListener('touchstart',e=>{
+ touch=null
+ if(e.touches.length!==1||$('dialog[open]')||(!matchMedia('(max-width:900px)').matches&&page!==5))return
+ const p=e.touches[0]
+ if(e.target.closest('input,select,textarea,form,.carousel'))return
+ touch={x:p.clientX,y:p.clientY,open:document.body.classList.contains('open')}
+ },{passive:true})
+ document.addEventListener('touchmove',e=>{
+ if(!touch)return
+ const p=e.touches[0],dx=(p.clientX-touch.x)*(touch.open?-1:1),dy=Math.abs(p.clientY-touch.y)
+ if(e.touches.length!==1||dy>Math.max(10,dx*.65)||dx< -12){touch=null;return}
+ if(dx>12&&e.cancelable)e.preventDefault()
+ if(dx>45&&!touch.done){touch.done=true;setDrawer(!touch.open)}
+ },{passive:false})
+ document.addEventListener('touchend',()=>touch=null)
+}
+function nationsPage(){
+ return '<div class="row section"><h2>Nations</h2><button id="savedToggle" aria-expanded="false"></button></div><article id="savedList" hidden></article><article id="directory"><h2>Regional Nations</h2><div id="roster" role="status">Loading region…</div></article>'
+}
+const endorsementCache=new Map()
+async function nationsEvents(){
+ const list=$('#savedList'),toggle=$('#savedToggle'),root=$('#roster')
+ function saved(){
+ toggle.textContent='Saved Nations · '+pins.length
+ list.innerHTML=pins.map((name,i)=>'<div class="nationRow"><button data-view="'+i+'">'+esc(name)+'</button><button data-remove="'+i+'">Unsave</button></div>').join('')||'<p>Tap the star beside a nation to save it here.</p>'
+ }
+ saved();list.addEventListener('saved',saved)
+ toggle.onclick=()=>{list.hidden=!list.hidden;toggle.setAttribute('aria-expanded',String(!list.hidden))}
+ list.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.hasAttribute('data-view'))lookup(pins[b.dataset.view])
+ else toggleNation(pins[b.dataset.remove])
+ }
+ const id=ownerId()
+ let region=n.region
+ try{
+ if(id!==n.id||!n.time)region=esc(field(parse(await api('nation='+id+'&q=region')),'REGION'))
+ if(!root.isConnected)return
+ if(!region)throw Error('No region returned.')
+ const doc=parse(await api('region='+encodeURIComponent(nationKey(region))+'&q=nations+wanations'))
+ if(!root.isConnected)return
+ if(!doc.querySelector('NATIONS')||!doc.querySelector('UNNATIONS,WANATIONS'))throw Error('The region list is unavailable.')
+ const ids=tag=>field(doc,tag).split(/[:,]/).map(nationKey).filter(v=>/^[a-z0-9_-]{1,40}$/.test(v))
+ const members=ids('NATIONS'),wa=new Set(ids('UNNATIONS,WANATIONS')),eligible=wa.has(id)
+ const label=s=>s.replaceAll('_',' ').replace(/\b[a-z]/g,x=>x.toUpperCase())
+ const cacheKey=x=>id+':'+x
+ const state=new Map()
+ let limit=40,running=false
+ const targets=members.filter(x=>x!==id&&wa.has(x))
+ for(const x of targets){
+ const hit=endorsementCache.get(cacheKey(x))
+ if(hit&&Date.now()-hit.time<300000)state.set(x,hit.status)
+ }
+ root.innerHTML=`<p>${region} · ${members.length} nations · ${wa.size} WA members</p>
+ <p class="tiny">${eligible?'Endorsements from '+esc(label(id))+'. Confirm each endorsement on NationStates, then recheck.':esc(label(id))+' must be a World Assembly member to endorse other members.'}</p>
+ <div class="regionFilters"><input type="search" id="regionSearch" placeholder="Find a nation" aria-label="Find a nation"><select id="regionFilter" aria-label="Filter nations"><option value="all">All Nations</option><option value="wa">WA Members</option><option value="no">Not Endorsed</option><option value="yes">Endorsed</option></select></div>
+ <div class="row"><p class="tiny" id="checkCount"></p><button id="recheck">Recheck</button></div><div id="nationRows"></div><button id="nextNations">Show More</button>`
+ const search=$('#regionSearch'),filter=$('#regionFilter'),rows=$('#nationRows'),more=$('#nextNations'),progress=$('#checkCount')
+ function draw(changed){
+ const q=nationKey(search.value),f=filter.value
+ const results=members.filter(x=>x.includes(q)&&(f==='all'||(f==='wa'?wa.has(x):state.get(x)===f)))
+ progress.textContent=state.size+' / '+targets.length+' checked · '+results.length+' matches'
+ function row(x){
+ const status=x===id?'You':!wa.has(x)?'Non-WA':state.get(x)==='yes'?'Endorsed':state.get(x)==='no'?'Not Endorsed':'Unchecked'
+ return '<div class="nationRow"><button data-nation="'+x+'">'+esc(label(x))+'<span>'+status+'</span></button>'+(eligible&&status==='Not Endorsed'?'<button data-endorse="'+x+'">Endorse ↗</button>':'')+'</div>'
+ }
+ if(changed&&(f==='all'||f==='wa')){
+ const item=rows.querySelector('[data-nation="'+changed+'"]')
+ if(item)item.parentElement.outerHTML=row(changed)
+ return
+ }
+ rows.innerHTML=results.slice(0,limit).map(row).join('')||'<p>No matches yet.</p>'
+ more.hidden=results.length<=limit
+ }
+ async function scan(){
+ if(running)return
+ running=true
+ try{
+ while(root.isConnected&&id===ownerId()){
+ const pending=targets.filter(x=>!state.has(x))
+ if(!pending.length)break
+ if(document.hidden||$('dialog[open]')){await new Promise(r=>setTimeout(r,700));continue}
+ const x=pending.find(v=>v.includes(nationKey(search.value)))||pending[0]
+ const data=parse(await api('nation='+x+'&q=endorsements'))
+ if(!root.isConnected)return
+ if(!data.querySelector('ENDORSEMENTS'))throw Error('Endorsement data unavailable.')
+ const status=field(data,'ENDORSEMENTS').split(/[:,]/).map(nationKey).includes(id)?'yes':'no'
+ endorsementCache.set(cacheKey(x),{status,time:Date.now()})
+ state.set(x,status);draw(x)
+ }
+ }catch(e){progress.textContent='Checks paused. '+e.message}
+ finally{running=false}
+ }
+ search.oninput=filter.onchange=()=>{limit=40;draw()}
+ more.onclick=()=>{limit+=40;draw()}
+ $('#recheck').onclick=()=>{state.clear();for(const x of targets)endorsementCache.delete(cacheKey(x));draw();scan()}
+ rows.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.nation)return lookup(b.dataset.nation)
+ const x=b.dataset.endorse
+ if(!eligible||state.get(x)!=='no')return
+ endorsementCache.delete(cacheKey(x))
+ targets.splice(targets.indexOf(x),1);targets.unshift(x)
+ if(location.hostname==='appassets.androidplatform.net')location.href='/endorse/'+x
+ else if(location.hostname==='127.0.0.1'&&window.chrome?.webview)window.chrome.webview.postMessage('endorse/'+x)
+ else window.open('https://www.nationstates.net/nation='+x,'_blank','noopener')
+ }
+ draw();scan()
+ }catch(e){if(root.isConnected)root.textContent='Could not load the region. '+e.message}
+}
+
 const $=s=>document.querySelector(s), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const paths=['M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z','M3 20h18 M5 16v-4 M11 16V8 M17 16V4','M3 9l9-6 9 6H3z M6 12v6 M12 12v6 M18 12v6 M3 21h18','M3 12h4l3-8 4 16 3-8h4','M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h4','M4 7h16l-4-4 M20 17H4l4 4','M4 20v-2a6 6 0 0 1 12 0v2 M10 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8 M17 4q6 4 0 7 M18 13q4 1 3 7','M12 2v20 M18 6H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H6','M4 20L20 4 M6 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4 M18 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4','M16 16l5 5 M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14']
 paths.push('M7 4h14v16H7z M4 6H2v16h14 M14 7l4 5-4 5-4-5Z')
 const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
 $('#glass').innerHTML=icon(9)
 paths.push('M3 6h18 M3 12h18 M3 18h18 M7 3v6 M16 9v6 M10 15v6')
-const pages=['Overview','Issues','Nutshell','Rankings','Exchange','Trends','Cards','Settings']
+const pages=['Overview','Issues','Nutshell','Rankings','Exchange','Trends','Cards','Settings','Nations']
 const metrics=seed.metrics
 const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
 const compact=v=>{for(let [k,u] of [[1e15,'Q'],[1e12,'T'],[1e9,'B'],[1e6,'M']])if(Math.abs(v)>=k)return fmt(v/k)+u;return fmt(v)}
@@ -2084,7 +2284,7 @@ async function requestAPI(query,options={}){
  const due=Math.max(Date.now(),last+720);last=due
  await new Promise(r=>setTimeout(r,Math.max(0,due-Date.now())))
 
- let res=await fetch('https://www.nationstates.net/cgi-bin/api.cgi?'+query+'&userAgent=Ysprez%203.18%20by%20Aeraven',{signal:AbortSignal.timeout(25000),...options})
+ let res=await fetch('https://www.nationstates.net/cgi-bin/api.cgi?'+query+'&userAgent=Ysprez%203.19%20by%20Aeraven',{signal:AbortSignal.timeout(25000),...options})
  if(res.status===429||res.headers.get('RateLimit-Remaining')==='0'){
  const wait=Number(res.headers.get('Retry-After')||res.headers.get('RateLimit-Reset')||30)
  last=Math.max(last,Date.now()+1000*(Number.isFinite(wait)?Math.min(wait,60):30))
@@ -2112,7 +2312,7 @@ async function lookup(name,refresh=false){
  finally{busy=false}
 }
 $('#search').onsubmit=e=>{e.preventDefault();lookup(e.target.querySelector('input').value);e.target.reset()}
-$('#refresh').onclick=()=>lookup(n.name,true)
+$('#refresh').onclick=()=>lookup(n.id,true)
 $('#aboutButton').onclick=()=>{
  const about=$('#about')
  about.querySelector('details').open=false
@@ -2120,18 +2320,12 @@ $('#aboutButton').onclick=()=>{
  about.scrollTop=0
 }
 $('#about .close').onclick=()=>$('#about').close()
-$('#menu').onclick=()=>{document.body.classList.add('open');checkMenu()}
-$('main').addEventListener('click',e=>{if(document.body.classList.contains('open')){document.body.classList.remove('open');e.stopPropagation();e.preventDefault()}},true)
-$('#save').onclick=()=>{pins=pins.includes(n.name)?pins.filter(p=>p!==n.name):[n.name,...pins];write('atlasPins',pins);nav()}
+initDrawer()
 function nav(){
- $('#save').textContent=pins.includes(n.name)?'★ Saved':'☆ Save'
- $('#save').setAttribute('aria-pressed',String(pins.includes(n.name)))
- $('#save').setAttribute('aria-label','Save nation')
- $('nav').innerHTML=pages.map((p,i)=>'<button class="'+(i===page?'active':'')+'">'+icon([0,2,6,1,5,3,10,11][i])+p+(i===5?'<span id="bidCount" hidden></span>':'')+'</button>').join('')
+ updateSave()
+ $('nav').innerHTML=[0,8,1,2,3,4,5,6,7].map(i=>'<button data-page="'+i+'" class="'+(i===page?'active':'')+'">'+icon([0,2,6,1,5,3,10,11,12][i])+pages[i]+(i===5?'<span id="bidCount" hidden></span>':'')+'</button>').join('')
  displayBidCount()
- document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{page=i;render()})
- $('#pins').innerHTML='<small>Saved Nations</small>'+pins.map(p=>'<button>★ '+esc(p)+'</button>').join('')+'<button id="sample">◷ Testlandia Snapshot</button>'
- document.querySelectorAll('#pins button').forEach((b,i)=>b.onclick=()=>{document.body.classList.remove('open');if(i<pins.length)lookup(pins[i]);else{n=nation(seed);raw=seed;page=0;write('atlasCurrent',seed);message('');activeDeck=null;configure();render()}})
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{page=+b.dataset.page;render()})
 }
 const galaxyArt=`<svg viewBox="0 0 740 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <defs>
@@ -2393,7 +2587,7 @@ function overview(){
 function render(){
  clearInterval(policyTimer);clearInterval(popTimer);stopFeed()
  document.body.classList.toggle('immersive',page===5)
- document.body.classList.remove('open');nav()
+ setDrawer(false);nav()
  let html=''
  if(raw.time&&raw.h)message('Refresh this saved nation to load mortality, dates and all rankings.')
  if(page===0)html=overview()
@@ -2407,12 +2601,14 @@ function render(){
  if(page===5)html=trendsPage()
  if(page===6)html=cardsPage()
  if(page===7)html=settingsPage()
+ if(page===8)html=nationsPage()
  $('#view').innerHTML=(page===1?policyDeck():page===5?'':nationBanner())+html
  startPopulation()
  controls()
  if(page===4)exchangeEvents()
  if(page===6)cardsEvents()
  if(page===7)settingsEvents()
+ if(page===8)nationsEvents()
  bindPie();decks();flagControls();if(page===2)bindPins()
  if(page===1){policyEvents();issueEvents()}
  if(page===5)trendsEvents()
